@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyFinance 60/20/20 - SaaS POC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 min-h-screen p-4 md:p-8 font-sans">
+
+    <div class="max-w-5xl mx-auto">
+        <header class="mb-6 flex flex-col md:flex-row justify-between items-center bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+            <div class="mb-4 md:mb-0">
+                <h1 class="text-2xl font-black text-gray-800 tracking-tight">MY<span class="text-blue-600">FINANCE</span></h1>
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">SaaS Edition • 60/20/20</p>
+            </div>
+            
+            <div class="flex items-center gap-6 bg-gray-50 px-4 py-2 rounded-xl border border-gray-100">
+                <button onclick="mudarMes(-1)" class="text-blue-600 hover:scale-125 transition-transform font-bold">◀</button>
+                <h2 id="mesDisplay" class="text-sm font-black text-gray-700 min-w-[140px] text-center uppercase tracking-tighter">Janeiro 2024</h2>
+                <button onclick="mudarMes(1)" class="text-blue-600 hover:scale-125 transition-transform font-bold">▶</button>
+            </div>
+
+            <div class="text-right hidden md:block">
+                <p class="text-[10px] font-bold text-gray-400 uppercase">Salário Líquido</p>
+                <p class="text-xl font-black text-green-600">R$ 11.000,00</p>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8" id="dashboard">
+            </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 space-y-6">
+                <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h2 class="text-lg font-black mb-6 flex items-center gap-2 text-gray-700">
+                        <span class="w-2 h-6 bg-blue-600 rounded-full"></span>
+                        NOVO LANÇAMENTO
+                    </h2>
+                    <form id="gastoForm" class="space-y-4">
+                        <div>
+                            <label class="label-style">Descrição</label>
+                            <input type="text" id="desc" placeholder="Ex: Netflix, Aluguel..." required class="input-field">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="label-style">Valor Total</label>
+                                <input type="number" id="valor" step="0.01" placeholder="0,00" required class="input-field">
+                            </div>
+                            <div>
+                                <label class="label-style">Categoria</label>
+                                <select id="categoria" class="input-field bg-white">
+                                    <option value="Essencial">Essencial (60%)</option>
+                                    <option value="Lazer">Lazer (20%)</option>
+                                    <option value="Investimento">Investimento (20%)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="label-style">Cartão</label>
+                                <select id="cartao" class="input-field bg-white">
+                                    <option value="">Nenhum (Débito)</option>
+                                    <option value="Nubank">Nubank</option>
+                                    <option value="Inter">Inter</option>
+                                    <option value="Visa">Visa</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="label-style">Tipo de Gasto</label>
+                                <select id="tipoLancamento" class="input-field bg-white" onchange="toggleCampos(this.value)">
+                                    <option value="unico">Único</option>
+                                    <option value="parcelado">Parcelado</option>
+                                    <option value="recorrente">Recorrente</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="containerParcelas" class="hidden animate-fadeIn">
+                            <label class="label-style">Número de Parcelas</label>
+                            <input type="number" id="parcelas" value="1" min="1" max="48" class="input-field">
+                        </div>
+
+                        <button type="submit" class="btn-primary">REGISTRAR</button>
+                    </form>
+                </section>
+            </div>
+
+            <div class="lg:col-span-7">
+                <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 h-full">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-lg font-black text-gray-700 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-gray-300 rounded-full"></span>
+                            EXTRATO DO MÊS
+                        </h2>
+                        <button onclick="limparTudo()" class="text-[10px] font-bold text-red-400 hover:text-red-600 uppercase tracking-tighter">Limpar Banco</button>
+                    </div>
+                    <div class="space-y-3 overflow-y-auto max-h-[500px] pr-2" id="listaTransacoes">
+                        </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

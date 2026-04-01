@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+body { font-family: 'Inter', sans-serif; }
+
+.label-style {
+    @apply block text-[10px] font-black text-gray-400 uppercase mb-1 tracking-widest;
+}
+
+.input-field {
+    @apply w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-sm text-gray-700 font-medium;
+}
+
+.btn-primary {
+    @apply w-full bg-blue-600 text-white py-4 rounded-xl hover:bg-blue-700 active:scale-95 transition-all font-black shadow-lg shadow-blue-100 uppercase tracking-widest text-xs mt-4;
+}
+
+.hidden { display: none; }
+
+.animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Scrollbar */
+#listaTransacoes::-webkit-scrollbar { width: 4px; }
+#listaTransacoes::-webkit-scrollbar-track { background: transparent; }
+#listaTransacoes::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
